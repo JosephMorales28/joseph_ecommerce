@@ -1,0 +1,73 @@
+@use "scss/color" as c;
+@use "scss/font" as f;
+
+*,html{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    background: c.$bgcolor;
+    color:c.$fontcolor;
+}
+p{
+    font-size: f.$fontsizelarge -4;
+}
+header{
+    background-image: url("../images/background2.webp");
+    height:100vh;
+    object-fit: cover;
+    nav{
+        display: flex;
+        padding :.25rem;
+        justify-content: flex-end;
+        ul{
+            list-style:none;
+            margin-right:1rem;
+            li{
+               display:inline-block;
+               padding:.80rem;
+               font-size: f.$fontsizenormal;
+               color:rgb(c.$fontcolor,0.5);
+            }
+            li:hover{
+                transition:background-color .5s ease-in-out,color .5s ease-in-out;
+                animation: shaketop 1s ease-in-out 0s 1 normal both;
+                background-color: blue;
+                color:c.$fontcolor;
+                border-radius: 15px;
+                corner-shape: squircle;
+                box-shadow: 3px 3px 5px rgb(31, 30, 30, .5);
+            }
+        }
+    }
+    #hero{
+        margin:5rem;
+        position: absolute;
+        top:15rem;
+        h1{
+            font-size: 3rem;
+        }
+    }
+}
+@keyframes shaketop {
+    0%,100%{
+        transform: rotate(0deg);
+        transform-origin:50% 0;
+    }
+    10%{
+        transform: rotate(2deg);
+    }
+    20%,40%,60%{
+        transform:rotate(-2deg);
+    }
+    30%,50%,70%{
+        transform:rotate(2deg);
+    }
+    80%{
+        transform:rotate(-2deg);
+    }
+    90%{
+        transform: rotate(2deg);
+    }
+}
